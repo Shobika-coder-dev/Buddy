@@ -9,13 +9,11 @@ export const Footer = () => {
       <h2 id="footer-heading" className="sr-only">Footer</h2>
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
         <div className="col-span-1 md:col-span-2">
-          <Link to="/" className="flex items-center gap-2 mb-6 group" aria-label="Buddy Prints Home">
-            <img 
-              src="https://ais-pre-kcvfskmckgbbdotr5gfcwj-770687353003.asia-southeast1.run.app/input_file_0.png" 
-              alt="Buddy Prints Logo" 
-              className="h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-              referrerPolicy="no-referrer"
-            />
+          <Link to="/" className="flex flex-col items-start group mb-6" aria-label="Buddy Prints Home">
+            <span className="text-xl md:text-2xl font-black italic uppercase tracking-tighter group-hover:text-primary transition-colors">
+              Buddy <span className="text-primary">Prints</span>
+            </span>
+            <span className="text-[7px] uppercase tracking-[0.4em] text-white/30 -mt-1">Creation & Recreation</span>
           </Link>
           <p className="text-white/50 max-w-md mb-8">
             Premium custom T-shirt printing brand. We bring your creative visions to life with high-quality prints and streetwear aesthetics.

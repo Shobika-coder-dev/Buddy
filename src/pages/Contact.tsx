@@ -9,6 +9,25 @@ export const Contact = () => {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
   };
 
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const subject = formData.get('subject');
+    const message = formData.get('message');
+
+    const whatsappMessage = encodeURIComponent(
+      `*New Inquiry from Buddy Prints Website*\n\n` +
+      `*Name:* ${name}\n` +
+      `*Email:* ${email}\n` +
+      `*Subject:* ${subject}\n\n` +
+      `*Message:* ${message}`
+    );
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`, '_blank');
+  };
+
   return (
     <div className="pt-32 pb-20 px-6 min-h-screen bg-black">
       <div className="max-w-7xl mx-auto">
@@ -70,26 +89,26 @@ export const Contact = () => {
           >
             <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
             <h3 className="text-xl font-bold uppercase tracking-widest mb-8">Send a Message</h3>
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Name</label>
-                  <input type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
+                  <input name="name" type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Email</label>
-                  <input type="email" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
+                  <input name="email" type="email" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Subject</label>
-                <input type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
+                <input name="subject" type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Message</label>
-                <textarea rows={5} className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors resize-none text-white" required></textarea>
+                <textarea name="message" rows={5} className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors resize-none text-white" required></textarea>
               </div>
-              <button className="w-full bg-primary text-white font-bold uppercase tracking-widest py-5 flex items-center justify-center gap-3 hover:bg-white hover:text-black transition-all neon-glow">
+              <button type="submit" className="w-full bg-primary text-white font-bold uppercase tracking-widest py-5 flex items-center justify-center gap-3 hover:bg-white hover:text-black transition-all neon-glow">
                 Send Message
                 <Send size={18} />
               </button>

@@ -15,6 +15,7 @@ export const Customize = () => {
   const [isImageLoading, setIsImageLoading] = useState(false);
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const colors = [
     { name: 'White', hex: '#ffffff' },
@@ -123,25 +124,23 @@ export const Customize = () => {
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      // Check file size (5MB limit)
-      if (file.size > 5 * 1024 * 1024) {
-        alert("File is too large. Please upload an image smaller than 5MB.");
+      // Check file size (10MB limit)
+      if (file.size > 10 * 1024 * 1024) {
+        alert("File is too large. Please upload an image smaller than 10MB.");
         return;
       }
 
       setIsImageLoading(true);
       try {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          setUploadedImage(event.target?.result as string);
-        };
-        reader.onerror = () => {
-          alert("Failed to read file. Please try again.");
-          setIsImageLoading(false);
-        };
-        reader.readAsDataURL(file);
+        // Use createObjectURL for better performance and reliability
+        const objectUrl = URL.createObjectURL(file);
+        setUploadedImage(objectUrl);
+        
+        // Cleanup previous object URL if it exists
+        return () => URL.revokeObjectURL(objectUrl);
       } catch (err) {
         console.error("Upload failed:", err);
+        alert("Failed to process image. Please try a different file.");
         setIsImageLoading(false);
       }
     }
@@ -263,8 +262,16 @@ export const Customize = () => {
               ref={canvasRef} 
               width={500} 
               height={500} 
-              className="max-w-full max-h-full drop-shadow-2xl"
+              className={cn("max-w-full max-h-full drop-shadow-2xl transition-opacity duration-300", isImageLoading ? "opacity-50" : "opacity-100")}
             />
+            {isImageLoading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-[2px]">
+                <div className="flex flex-col items-center gap-3">
+                  <RefreshCcw className="animate-spin text-primary" size={32} />
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">Rendering Design...</span>
+                </div>
+              </div>
+            )}
             <div className="absolute bottom-6 left-6 flex items-center gap-2 text-[10px] uppercase tracking-widest text-white/30">
               <RefreshCcw size={12} /> Real-time Preview
             </div>
@@ -330,8 +337,17 @@ export const Customize = () => {
                 <Upload className="text-primary" size={20} />
                 <h3 className="font-bold uppercase tracking-widest text-sm">Upload Design</h3>
               </div>
-              <label className="block w-full border-2 border-dashed border-white/10 p-8 text-center cursor-pointer hover:border-primary transition-colors relative">
-                <input type="file" className="hidden" onChange={handleImageUpload} accept="image/*" />
+              <div 
+                onClick={() => fileInputRef.current?.click()}
+                className="block w-full border-2 border-dashed border-white/10 p-8 text-center cursor-pointer hover:border-primary transition-colors relative"
+              >
+                <input 
+                  type="file" 
+                  ref={fileInputRef}
+                  className="hidden" 
+                  onChange={handleImageUpload} 
+                  accept="image/*" 
+                />
                 {isImageLoading ? (
                   <div className="flex flex-col items-center">
                     <RefreshCcw className="animate-spin mb-4 text-primary" size={32} />
@@ -341,13 +357,16 @@ export const Customize = () => {
                   <>
                     <Upload className="mx-auto mb-4 text-white/30" size={32} />
                     <p className="text-sm text-white/50">Click to upload or drag and drop</p>
-                    <p className="text-[10px] text-white/30 mt-2 uppercase">PNG, JPG, WebP up to 5MB</p>
+                    <p className="text-[10px] text-white/30 mt-2 uppercase">PNG, JPG, WebP up to 10MB</p>
                   </>
                 )}
-              </label>
+              </div>
               {uploadedImage && (
                 <button 
-                  onClick={() => setUploadedImage(null)}
+                  onClick={() => {
+                    setUploadedImage(null);
+                    setImgElement(null);
+                  }}
                   className="mt-4 text-xs text-primary uppercase font-bold hover:underline"
                 >
                   Remove Image

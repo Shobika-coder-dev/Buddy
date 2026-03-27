@@ -31,12 +31,10 @@ export const Navbar = () => {
     )} aria-label="Main Navigation">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex flex-col items-center group" aria-label="Buddy Prints Home">
-          <img 
-            src="https://ais-pre-kcvfskmckgbbdotr5gfcwj-770687353003.asia-southeast1.run.app/input_file_0.png" 
-            alt="Buddy Prints Logo" 
-            className="h-16 md:h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-            referrerPolicy="no-referrer"
-          />
+          <span className="text-2xl md:text-3xl font-black italic uppercase tracking-tighter group-hover:text-primary transition-colors">
+            Buddy <span className="text-primary">Prints</span>
+          </span>
+          <span className="text-[8px] uppercase tracking-[0.4em] text-white/30 -mt-1">Creation & Recreation</span>
         </Link>
 
         {/* Desktop Nav */}

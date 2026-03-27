@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, MessageCircle, Instagram } from 'lucide-react';
+import { X, MessageCircle, Instagram, RefreshCcw } from 'lucide-react';
 import { Product } from '../types';
 import { WHATSAPP_NUMBER } from '../constants';
+import { cn } from '../lib/utils';
 
 interface ProductModalProps {
   product: Product | null;
@@ -14,6 +15,14 @@ const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 
 export const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose }) => {
   const [selectedSize, setSelectedSize] = useState<string>('L');
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
+  // Reset states when product changes
+  React.useEffect(() => {
+    setImageLoaded(false);
+    setImageError(false);
+  }, [product]);
 
   if (!product) return null;
 
@@ -74,11 +83,24 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onC
             </button>
 
             {/* Image Section */}
-            <div className="w-full md:w-3/5 h-[40vh] md:h-auto bg-zinc-900 relative group">
+            <div className="w-full md:w-3/5 h-[40vh] md:h-auto bg-zinc-900 relative group overflow-hidden">
+              {!imageLoaded && !imageError && (
+                <div className="absolute inset-0 flex items-center justify-center bg-zinc-900">
+                  <RefreshCcw className="animate-spin text-primary/20" size={40} />
+                </div>
+              )}
               <img
-                src={product.image}
+                src={imageError ? `https://picsum.photos/seed/${product.id}/800/1000` : product.image}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                onLoad={() => setImageLoaded(true)}
+                onError={() => {
+                  console.error("Image failed to load:", product.image);
+                  setImageError(true);
+                }}
+                className={cn(
+                  "w-full h-full object-cover transition-all duration-700",
+                  imageLoaded ? "scale-100 blur-0" : "scale-110 blur-xl"
+                )}
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

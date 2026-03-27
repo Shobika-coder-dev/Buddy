@@ -5,6 +5,25 @@ import { Link } from 'react-router-dom';
 import { PRODUCTS, WHATSAPP_NUMBER, INSTAGRAM_URL } from '../constants';
 
 export const Home = () => {
+  const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const subject = formData.get('subject');
+    const message = formData.get('message');
+
+    const whatsappMessage = encodeURIComponent(
+      `*Quick Inquiry from Buddy Prints Website*\n\n` +
+      `*Name:* ${name}\n` +
+      `*Email:* ${email}\n` +
+      `*Subject:* ${subject}\n\n` +
+      `*Message:* ${message}`
+    );
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`, '_blank');
+  };
+
   return (
     <main className="overflow-hidden">
       {/* Hero Section */}
@@ -65,7 +84,7 @@ export const Home = () => {
           >
             <div className="relative z-10 aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 glass">
               <img 
-                src="https://ais-pre-kcvfskmckgbbdotr5gfcwj-770687353003.asia-southeast1.run.app/input_file_0.png" 
+                src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=1000&auto=format&fit=crop" 
                 alt="Buddy Prints Premium Custom T-Shirt Design" 
                 className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
                 referrerPolicy="no-referrer"
@@ -260,20 +279,24 @@ export const Home = () => {
             >
               <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
               <h3 className="text-xl font-bold uppercase tracking-widest mb-8">Quick Inquiry</h3>
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-6" onSubmit={handleContactSubmit}>
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Name</label>
-                  <input type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
+                  <input name="name" type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Email</label>
-                  <input type="email" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
+                  <input name="email" type="email" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Subject</label>
+                  <input name="subject" type="text" className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors text-white" required />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-bold text-white/50">Message</label>
-                  <textarea rows={4} className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors resize-none text-white" required></textarea>
+                  <textarea name="message" rows={4} className="w-full bg-white/5 border border-white/10 p-4 outline-none focus:border-primary transition-colors resize-none text-white" required></textarea>
                 </div>
-                <button className="w-full bg-primary text-white font-bold uppercase tracking-widest py-5 flex items-center justify-center gap-3 hover:bg-white hover:text-black transition-all neon-glow">
+                <button type="submit" className="w-full bg-primary text-white font-bold uppercase tracking-widest py-5 flex items-center justify-center gap-3 hover:bg-white hover:text-black transition-all neon-glow">
                   Send Message
                   <Send size={18} />
                 </button>
